@@ -1,0 +1,148 @@
+/* Importing Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed&family=DM+Mono&display=swap");
+
+/* Root variables for theme colors */
+:root {
+  --base-1: #3d2fa9;
+  --base-2: #ff7722;
+  --base-3: #ff3d33;
+  --base-4: #785f47;
+}
+
+/* Reset default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Make images fully cover their container */
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Main heading styling */
+h1 {
+  text-transform: uppercase;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Paragraph styling */
+p {
+  text-transform: uppercase;
+  font-family: "DM Mono", monospace;
+  font-size: 0.9rem;
+}
+
+/* All sections take full viewport height */
+section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Center content in intro & outro */
+.intro,
+.outro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Sticky cards container */
+.sticky-cards {
+  background-color: #e3e3db;
+
+  /* Enables 3D transform effect */
+  perspective: 850px;
+}
+
+/* Individual card styling */
+.sticky-cards .card {
+  position: absolute;
+
+  /* Centering cards */
+  top: 50%;
+  left: 50%;
+
+  width: 65%;
+  height: 60%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 2.5rem;
+  border-radius: 1rem;
+
+  color: #fff;
+
+  /* Important for 3D rotation */
+  transform-origin: center bottom;
+
+  /* Performance optimization */
+  will-change: transform;
+}
+
+/* Each column inside card */
+.card .col {
+  flex: 1;
+  height: 100%;
+}
+
+/* Left column (text) */
+.card .col:nth-child(1) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem;
+}
+
+/* Right column (image container) */
+.card .col:nth-child(2) {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* Different colors + stacking order */
+.card#card-1 {
+  background-color: var(--base-1);
+  z-index: 5;
+}
+
+.card#card-2 {
+  background-color: var(--base-2);
+  z-index: 4;
+}
+
+.card#card-3 {
+  background-color: var(--base-3);
+  z-index: 3;
+}
+
+.card#card-4 {
+  background-color: var(--base-4);
+  z-index: 2;
+}
+
+/* Responsive design */
+@media (max-width: 1000px) {
+  .sticky-cards .card {
+    width: calc(100% - 4rem);
+    height: 75%;
+
+    /* Stack vertically on small screens */
+    flex-direction: column;
+  }
+
+  .card .col {
+    width: 100%;
+  }
+}
